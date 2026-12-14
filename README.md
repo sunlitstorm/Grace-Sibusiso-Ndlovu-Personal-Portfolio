@@ -41,9 +41,9 @@ The Braille View feature uses a JavaScript character mapping system to convert E
 
 The implementation:
 1. Identifies eligible text elements in the page.
-2. Traverses nested HTML elements to locate their text nodes.
+2. Locates text nodes within those elements.
 3. Converts supported characters using a custom Braille mapping.
-4. Preserves the original text so users can switch back to English.
+4. Preserves the original HTML content so users can switch back to English.
 
 ### Theme Switching
 
@@ -74,26 +74,27 @@ A Braille translation and visualization system that converts English text into B
 |---|---|
 | Frontend | HTML5, CSS3, JavaScript |
 | Browser APIs | Web Speech API, DOM API |
-| Development Tools | Git, GitHub, VS Code |
+| Testing | Node.js Test Runner, JSDOM |
+| Development Tools | Git, GitHub, VS Code, npm |
 | Deployment | GitHub Pages |
 
 ## Running Locally
 
-The portfolio is a static website and does not require a backend, package installation, or build process.
+The portfolio is a static website and does not require a backend or build process.
 
-**1. Clone the repository**
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/sunlitstorm/Grace-Sibusiso-Ndlovu-Personal-Portfolio.git
 ```
 
-**2. Navigate into the project directory**
+### 2. Navigate into the project directory
 
 ```bash
 cd Grace-Sibusiso-Ndlovu-Personal-Portfolio
 ```
 
-**3. Start a local development server**
+### 3. Start a local development server
 
 Using Python:
 
@@ -101,7 +102,7 @@ Using Python:
 python3 -m http.server 8000
 ```
 
-**4. Open the website**
+### 4. Open the website
 
 Visit:
 
@@ -111,37 +112,60 @@ http://localhost:8000
 
 Alternatively, open `index.html` directly in your browser.
 
+## Testing and Quality Assurance
+
+The project uses Node.js's built-in test runner and JSDOM to test JavaScript functionality and browser interactions.
+
+### Run the test suite
+
+Install the development dependencies:
+
+```bash
+npm install
+```
+
+Run all automated tests:
+
+```bash
+npm test
+```
+
+The test suite currently covers:
+- Dark mode activation and deactivation.
+- Braille mode activation and deactivation.
+- Braille translation and restoration of original content.
+- Leadership accordion interactions.
+- Lowercase and uppercase letter translation.
+- Number and punctuation translation.
+- Space preservation and unsupported characters.
+
+The current test suite contains 10 passing tests.
+
 ## Project Structure
 
 ```text
 Grace-Sibusiso-Ndlovu-Personal-Portfolio/
 │
-├── index.html      # Website structure and content
-├── style.css       # Layout, styling, animations, and themes
-├── script.js       # Interactive functionality and Braille translation
-├── images/         # Website images and visual assets
-├── Grace-Sibusiso_Ndlovu_Resume_LaTex.pdf # A copy of my latest resume
-└── README.md       # Project documentation
+├── index.html
+├── style.css
+├── script.js
+├── images/
+├── tests/
+│   ├── script.test.js
+│   └── dom.test.js
+├── package.json
+├── package-lock.json
+├── ARCHITECTURE.md
+├── Grace-Sibusiso_Ndlovu_Resume_LaTex.pdf
+└── README.md
 ```
 
-## Testing and Quality Assurance
-
-The website can be checked locally across different browsers and screen sizes.
-
-Current manual checks include:
-- Testing light and dark mode switching.
-- Checking Braille View translation and restoration.
-- Verifying text-to-speech playback.
-- Testing interactive accordion behavior.
-- Checking responsive layouts and navigation.
-
-Automated JavaScript tests and continuous integration are planned improvements.
+For a more detailed explanation of the website's components, interactions, and implementation decisions, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Future Improvements
 
 - Add project screenshots and visual case studies.
 - Expand project pages with technical breakdowns and implementation details.
-- Introduce automated tests for interactive JavaScript functionality.
 - Set up GitHub Actions for automated quality checks.
 - Improve accessibility and keyboard navigation.
 - Explore a backend-powered contact form.
