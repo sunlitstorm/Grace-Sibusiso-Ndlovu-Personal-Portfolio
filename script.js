@@ -53,7 +53,8 @@ const brailleMap = {
     "(": "⠶",
     ")": "⠶",
     "/": "⠌",
-    
+    "$": "⠈⠎",
+    "%": "⠨⠴",
 
     // Space
     " ": " "
@@ -255,3 +256,25 @@ if (speakButton) {
         speakNext();
     });
 }
+// Leadership accordion
+const leadershipItems = document.querySelectorAll(".leadership-item");
+
+leadershipItems.forEach(item => {
+    const trigger = item.querySelector(".leadership-trigger");
+    const panel = item.querySelector(".leadership-panel");
+
+    trigger.addEventListener("click", () => {
+        const isOpen = item.classList.contains("is-open");
+
+        leadershipItems.forEach(otherItem => {
+            otherItem.classList.remove("is-open");
+            otherItem.querySelector(".leadership-trigger")
+                .setAttribute("aria-expanded", "false");
+        });
+
+        if (!isOpen) {
+            item.classList.add("is-open");
+            trigger.setAttribute("aria-expanded", "true");
+        }
+    });
+});
